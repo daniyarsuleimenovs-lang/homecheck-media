@@ -95,11 +95,11 @@ def layer(id_, inner, cls=''):
 HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS}</style></head><body><div id="v">'
         # Хук: зимний дом, отъезд от окна
         + layer('hook', f'<img class="bg" id="hookImg" src="{img("house_winter")}" style="transform-origin:540px 1010px">'
-                f'<div class="h" id="hookT" style="top:330px">Вы покупаете не&nbsp;только квартиру</div>'
-                f'<div class="h" id="hookT2" style="top:520px"><span class="pill">но&nbsp;и&nbsp;дом</span></div>')
+                f'<div class="h" id="hookT" style="top:330px">Покупая квартиру, вы покупаете</div>'
+                f'<div class="h" id="hookT2" style="top:520px"><span class="pill">и&nbsp;дом</span></div>')
         # Проблема 1: коробки после переезда
         + layer('p1', f'<img class="bg" id="p1Img" src="{img("boxes")}">'
-                f'<div class="h" id="p1T" style="top:360px">Каков дом на&nbsp;самом деле, чаще всего видно после переезда</div>')
+                f'<div class="h" id="p1T" style="top:360px">Каков дом на&nbsp;самом деле, чаще всего видно только после переезда</div>')
         # Решение 1: продажи в доме
         + layer('s1', f'<img class="bg" src="{img("house_winter", 14, .35)}">'
                 f'<div class="h" id="s1T" style="top:330px"><div class="lab">HomeCheck покажет</div>Как часто в&nbsp;доме продают квартиры</div>'
@@ -109,24 +109,25 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 f'<div style="margin-top:34px" id="s1Chip" ><span class="chip">Часто перепродают — узнайте почему</span></div></div>')
         # Проблема 2: ключи
         + layer('p2', f'<img class="bg" id="p2Img" src="{img("keys")}">'
-                f'<div class="h" id="p2T" style="top:330px">Вам называют цену: <span class="pill">45&nbsp;млн&nbsp;₸</span></div>'
-                f'<div class="h" id="p2Q" style="top:560px">А&nbsp;за&nbsp;сколько её покупали раньше?</div>')
+                f'<div class="h" id="p2T" style="top:330px">Вам называют цену <span class="pill">45&nbsp;млн&nbsp;₸</span></div>'
+                f'<div class="h" id="p2Q" style="top:560px">А&nbsp;за&nbsp;сколько эту квартиру покупали раньше?</div>')
         # Решение 2: история продаж
         + layer('s2', f'<img class="bg" src="{img("keys", 14, .35)}">'
-                f'<div class="h" id="s2T" style="top:330px"><div class="lab">HomeCheck покажет</div>История продаж квартиры</div>'
+                f'<div class="h" id="s2T" style="top:330px"><div class="lab">Узнайте её историю</div>Когда и&nbsp;за&nbsp;сколько её продавали</div>'
                 f'<div class="card" id="s2C" style="top:700px"><div class="ct">Эта квартира <span class="ex">Пример</span></div>'
                 f'<div style="margin-top:14px">'
-                f'<div class="row" id="r1"><span class="dot"></span>2019<span class="y">31&nbsp;млн&nbsp;₸</span></div>'
-                f'<div class="row" id="r2"><span class="dot"></span>2023<span class="y">38&nbsp;млн&nbsp;₸</span></div>'
+                f'<div class="row" id="r1"><span class="dot"></span>2021<span class="y">33&nbsp;млн&nbsp;₸</span></div>'
+                f'<div class="row" id="r2"><span class="dot"></span>Весной этого года<span class="y">43&nbsp;млн&nbsp;₸</span></div>'
                 f'<div class="row" id="r3" style="background:#FFF4D6;border-radius:24px;padding:26px 24px;margin:6px -24px 0;border-top:none">'
                 f'<span class="dot" style="background:{YEL};box-shadow:0 0 0 8px rgba(255,201,77,.3)"></span>Сейчас просят<span class="y">45&nbsp;млн&nbsp;₸</span></div>'
+                f'<div id="r4" style="margin-top:26px"><span class="chip" style="font-size:36px">Полгода назад продали на&nbsp;2&nbsp;млн дешевле</span></div>'
                 f'</div></div>')
         # Проблема 3: тот же дом летом — прошло время
         + layer('p3', f'<img class="bg" id="p3Img" src="{img("house_summer")}">'
-                f'<div class="h" id="p3T" style="top:330px"><div class="lab">Через пару лет</div>А&nbsp;если квартира не&nbsp;подорожает?</div>')
+                f'<div class="h" id="p3T" style="top:330px">А&nbsp;если через пару&nbsp;лет квартира не&nbsp;подорожает?</div>')
         # Решение 3: цены в доме (история) + прогноз по самой квартире
         + layer('s3', f'<img class="bg" src="{img("house_summer", 14, .35)}">'
-                f'<div class="h" id="s3T" style="top:300px;font-size:74px"><div class="lab">HomeCheck покажет</div>Цены в&nbsp;доме и&nbsp;прогноз по&nbsp;квартире</div>'
+                f'<div class="h" id="s3T" style="top:300px;font-size:74px"><div class="lab">Посмотрите</div>Как менялись цены в&nbsp;доме и&nbsp;прогноз по&nbsp;квартире</div>'
                 f'<div class="card" id="s3C" style="top:640px;padding:38px 50px 34px"><div class="ct">Цены в доме <span class="ex">Пример</span></div>'
                 f'<div style="margin-top:6px">{chart()}</div>'
                 f'<div id="fcB" style="margin-top:8px;border-top:2px solid #E3ECF8;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px">'
@@ -136,8 +137,7 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
         + layer('fin', '<div id="finW" style="position:absolute;left:80px;top:560px;width:920px">'
                 '<div class="logo" style="font-size:110px"><span style="color:#fff">Home</span><span style="color:#049BE1">Check.kz</span></div>'
                 '<div style="font-size:84px;line-height:1.08;font-weight:800;letter-spacing:-.03em;margin-top:60px;text-wrap:balance">'
-                'Проверьте дом и&nbsp;квартиру до&nbsp;покупки</div>'
-                f'<div style="font-size:56px;font-weight:800;color:{YEL};margin-top:44px">homecheck.kz</div></div>', cls='fin')
+                'Проверьте дом и&nbsp;квартиру до&nbsp;покупки</div></div>', cls='fin')
         + '</div><script>'
         + f'const SC={dict((k, list(v)) for k, v in SC.items())};const P2Q={P2_Q},S12={S1_2},FB={FIN_BRAND},S3F={S3_F};'.replace("'", '"')
         + """
@@ -150,7 +150,7 @@ function setT(t){
   // hook
   let u=t-SC.hook[0];
   $('hookImg').style.transform=`scale(${1+0.7*(1-ease(u/1.9))})`;
-  inUp($('hookT'),(u-0.1)/0.45); inUp($('hookT2'),(u-1.25)/0.4,40);
+  inUp($('hookT'),(u-0.1)/0.45); inUp($('hookT2'),(u-1.55)/0.35,40);
   // p1
   u=t-SC.p1[0]; $('p1Img').style.transform=`scale(${1.06-0.06*cl(u/3.5)})`; inUp($('p1T'),u/0.45);
   // s1
@@ -161,7 +161,7 @@ function setT(t){
   u=t-SC.p2[0]; $('p2Img').style.transform=`scale(${1+0.06*cl(u/4)})`; inUp($('p2T'),u/0.4); inUp($('p2Q'),(t-P2Q)/0.45);
   // s2
   u=t-SC.s2[0]; inUp($('s2T'),u/0.4); inUp($('s2C'),(u-0.25)/0.5,120);
-  inUp($('r1'),(u-0.7)/0.35,30); inUp($('r2'),(u-1.3)/0.35,30); inUp($('r3'),(u-1.9)/0.35,30);
+  inUp($('r1'),(u-0.5)/0.3,30); inUp($('r2'),(u-0.95)/0.3,30); inUp($('r3'),(u-1.4)/0.3,30); inUp($('r4'),(u-1.9)/0.3,30);
   // p3
   u=t-SC.p3[0]; $('p3Img').style.transform=`scale(${1.06-0.06*cl(u/3.5)})`; inUp($('p3T'),u/0.45);
   // s3
