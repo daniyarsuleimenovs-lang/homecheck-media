@@ -26,20 +26,21 @@ def img(name, blur=0, light=0.0):
 
 # Время фраз в исходной записи (см. timing.md), пересчёт под ускорение
 T = lambda s: round(s / SPEED, 3)
-SC = {  # сцена: (начало, конец)
-    'hook': (0.0, T(3.0)),
-    'p1': (T(3.0), T(6.2)),
-    's1': (T(6.2), T(11.7)),
-    'p2': (T(11.7), T(15.55)),
-    's2': (T(15.55), T(19.4)),
-    'p3': (T(19.4), T(22.95)),
-    's3': (T(22.95), T(27.2)),
-    'fin': (T(27.2), T(30.85) + 0.5),
+SC = {  # сцена: (начало, конец) — по паузам записи от 02.12 14:09 (см. timing.md)
+    'hook': (0.0, T(2.9)),
+    'p1': (T(2.9), T(7.28)),
+    's1': (T(7.28), T(12.95)),
+    'p2': (T(12.95), T(16.84)),
+    's2': (T(16.84), T(20.6)),
+    'p3': (T(20.6), T(23.15)),
+    's3': (T(23.15), T(29.78)),
+    'fin': (T(29.78), T(33.49) + 0.5),
 }
 DUR = SC['fin'][1]
-P2_Q = T(13.1)       # «А за сколько эту квартиру покупали раньше?»
-S1_2 = T(9.4)        # «Продают часто — узнайте почему»
-FIN_BRAND = T(29.9)  # «Хоумчек»
+P2_Q = T(14.52)      # «А за сколько эту квартиру покупали раньше?»
+S1_2 = T(10.75)      # «Продают часто — узнайте почему»
+FIN_BRAND = T(32.65)  # «Хоумчек»
+S3_F = T(25.68)      # «И прогноз по самой квартире»
 
 CSS = f"""
 @font-face{{font-family:'Barlow Condensed';font-weight:700;src:url('{FONT_LOGO_URI}')}}
@@ -66,30 +67,23 @@ CSS = f"""
 
 
 def chart():
-    """Цены в доме: факт 2021–2025 + прогноз пунктиром на 3 года с коридором."""
-    W, H, L, R, Tp, B = 820, 470, 40, 40, 110, 70
-    years = [2021, 2022, 2023, 2024, 2025, 2026, 2027, 2028]
+    """Цены в доме: факт 2021–2025 (без прогноза — прогноз отдельно, по квартире)."""
+    W, H, L, R, Tp, B = 820, 330, 40, 40, 100, 64
+    years = [2021, 2022, 2023, 2024, 2025]
     fact = [470, 500, 545, 590, 645]
-    fc = [645, 690, 735, 780]
-    lo, hi = 440, 820
-    xs = [L + i * (W - L - R) / 7 for i in range(8)]
+    lo, hi = 440, 670
+    xs = [L + i * (W - L - R) / 4 for i in range(5)]
     y = lambda v: Tp + (hi - v) / (hi - lo) * (H - Tp - B)
     fp = ' '.join(f'{xs[i]:.0f},{y(v):.0f}' for i, v in enumerate(fact))
-    fcp = ' '.join(f'{xs[i + 4]:.0f},{y(v):.0f}' for i, v in enumerate(fc))
-    band = (f'M{xs[4]:.0f},{y(645):.0f} ' + ' '.join(f'L{xs[i + 4]:.0f},{y(v + 25 * i):.0f}' for i, v in enumerate(fc)) +
-            ' ' + ' '.join(f'L{xs[i + 4]:.0f},{y(v - 25 * i):.0f}' for i, v in reversed(list(enumerate(fc)))) + ' Z')
     s = [f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" style="overflow:visible">',
          f'<line x1="{L}" y1="{H - B}" x2="{W - R}" y2="{H - B}" stroke="#DCE8F7" stroke-width="3"/>',
-         f'<path id="band" d="{band}" fill="rgba(255,201,77,.28)" style="opacity:0"/>',
-         f'<polyline id="fl" points="{fp}" fill="none" stroke="{BLUE}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>',
-         f'<polyline id="fc" points="{fcp}" fill="none" stroke="{NAVY}" stroke-width="7" stroke-linecap="round" stroke-dasharray="4 18" style="opacity:0"/>']
+         f'<polyline id="fl" points="{fp}" fill="none" stroke="{BLUE}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>']
     for i, v in enumerate(fact):
         s.append(f'<circle class="cd" cx="{xs[i]:.0f}" cy="{y(v):.0f}" r="13" fill="#fff" stroke="{BLUE}" stroke-width="7" style="opacity:0"/>')
     for i, yr in enumerate(years):
-        s.append(f'<text x="{xs[i]:.0f}" y="{H - B + 52}" text-anchor="middle" font-family="Inter" font-size="28" fill="#2F4566" opacity="{1 if i < 5 else .55}">{yr}</text>')
-    s.append(f'<g id="tag" style="opacity:0"><rect x="{xs[0] - 20:.0f}" y="{Tp - 100:.0f}" width="250" height="80" rx="22" fill="{YEL}"/>'
-             f'<text x="{xs[0] + 105:.0f}" y="{Tp - 46:.0f}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="42" fill="{NAVY}">+9% за год</text></g>')
-    s.append(f'<text id="fct" x="{xs[6]:.0f}" y="{y(735) - 80:.0f}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="32" fill="{NAVY}" style="opacity:0">прогноз</text>')
+        s.append(f'<text x="{xs[i]:.0f}" y="{H - B + 50}" text-anchor="middle" font-family="Inter" font-size="28" fill="#2F4566">{yr}</text>')
+    s.append(f'<g id="tag" style="opacity:0"><rect x="{xs[0] - 20:.0f}" y="{Tp - 96:.0f}" width="250" height="80" rx="22" fill="{YEL}"/>'
+             f'<text x="{xs[0] + 105:.0f}" y="{Tp - 42:.0f}" text-anchor="middle" font-family="Inter" font-weight="800" font-size="42" fill="{NAVY}">+9% за год</text></g>')
     s.append('</svg>')
     return ''.join(s)
 
@@ -105,7 +99,7 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 f'<div class="h" id="hookT2" style="top:520px"><span class="pill">но&nbsp;и&nbsp;дом</span></div>')
         # Проблема 1: коробки после переезда
         + layer('p1', f'<img class="bg" id="p1Img" src="{img("boxes")}">'
-                f'<div class="h" id="p1T" style="top:360px">Каков дом на&nbsp;деле, узнают уже после переезда</div>')
+                f'<div class="h" id="p1T" style="top:360px">Каков дом на&nbsp;самом деле, чаще всего видно после переезда</div>')
         # Решение 1: продажи в доме
         + layer('s1', f'<img class="bg" src="{img("house_winter", 14, .35)}">'
                 f'<div class="h" id="s1T" style="top:330px"><div class="lab">HomeCheck покажет</div>Как часто в&nbsp;доме продают квартиры</div>'
@@ -129,12 +123,15 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 f'</div></div>')
         # Проблема 3: тот же дом летом — прошло время
         + layer('p3', f'<img class="bg" id="p3Img" src="{img("house_summer")}">'
-                f'<div class="h" id="p3T" style="top:330px"><div class="lab">Через пару лет</div>Захотите продать — а&nbsp;квартира не&nbsp;подорожала?</div>')
-        # Решение 3: цены в доме и прогноз
+                f'<div class="h" id="p3T" style="top:330px"><div class="lab">Через пару лет</div>А&nbsp;если квартира не&nbsp;подорожает?</div>')
+        # Решение 3: цены в доме (история) + прогноз по самой квартире
         + layer('s3', f'<img class="bg" src="{img("house_summer", 14, .35)}">'
-                f'<div class="h" id="s3T" style="top:330px"><div class="lab">HomeCheck покажет</div>Цены в&nbsp;доме и&nbsp;прогноз</div>'
-                f'<div class="card" id="s3C" style="top:640px;padding:40px 50px 26px"><div class="ct">Цена м² в доме <span class="ex">Пример</span></div>'
-                f'<div style="margin-top:10px">{chart()}</div></div>')
+                f'<div class="h" id="s3T" style="top:300px;font-size:74px"><div class="lab">HomeCheck покажет</div>Цены в&nbsp;доме и&nbsp;прогноз по&nbsp;квартире</div>'
+                f'<div class="card" id="s3C" style="top:640px;padding:38px 50px 34px"><div class="ct">Цены в доме <span class="ex">Пример</span></div>'
+                f'<div style="margin-top:6px">{chart()}</div>'
+                f'<div id="fcB" style="margin-top:8px;border-top:2px solid #E3ECF8;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px">'
+                f'<div style="font-size:38px;font-weight:700;color:#2F4566;line-height:1.2">Прогноз по&nbsp;квартире<br>через 3&nbsp;года</div>'
+                f'<span class="chip" style="font-size:52px;padding:14px 30px">≈&nbsp;50&nbsp;млн&nbsp;₸</span></div></div>')
         # Финал
         + layer('fin', '<div id="finW" style="position:absolute;left:80px;top:560px;width:920px">'
                 '<div class="logo" style="font-size:110px"><span style="color:#fff">Home</span><span style="color:#049BE1">Check.kz</span></div>'
@@ -142,7 +139,7 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 'Проверьте дом и&nbsp;квартиру до&nbsp;покупки</div>'
                 f'<div style="font-size:56px;font-weight:800;color:{YEL};margin-top:44px">homecheck.kz</div></div>', cls='fin')
         + '</div><script>'
-        + f'const SC={dict((k, list(v)) for k, v in SC.items())};const P2Q={P2_Q},S12={S1_2},FB={FIN_BRAND};'.replace("'", '"')
+        + f'const SC={dict((k, list(v)) for k, v in SC.items())};const P2Q={P2_Q},S12={S1_2},FB={FIN_BRAND},S3F={S3_F};'.replace("'", '"')
         + """
 const cl=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-cl(x),3);
 const $=id=>document.getElementById(id);
@@ -172,7 +169,7 @@ function setT(t){
   $('fl').style.strokeDashoffset=1-ease((u-0.6)/1.2);
   document.querySelectorAll('.cd').forEach((c,i)=>c.style.opacity=cl((u-0.6-i*0.24)/0.2));
   $('tag').style.opacity=cl((u-1.6)/0.3);
-  const f=cl((u-2.0)/0.6); $('fc').style.opacity=f; $('band').style.opacity=f; $('fct').style.opacity=f;
+  inUp($('fcB'),(t-S3F)/0.4,30);
   // fin
   u=t-SC.fin[0]; inUp($('finW'),u/0.5,50);
 }
