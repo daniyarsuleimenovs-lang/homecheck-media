@@ -113,7 +113,7 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 f'<div class="h" id="p2Q" style="top:560px">А&nbsp;за&nbsp;сколько эту квартиру покупали раньше?</div>')
         # Решение 2: история продаж
         + layer('s2', f'<img class="bg" src="{img("keys", 14, .35)}">'
-                f'<div class="h" id="s2T" style="top:330px"><div class="lab">Узнайте её историю</div>Когда и&nbsp;за&nbsp;сколько её продавали</div>'
+                f'<div class="h" id="s2T" style="top:330px"><div class="lab">HomeCheck покажет</div>Когда и&nbsp;за&nbsp;сколько её продавали</div>'
                 f'<div class="card" id="s2C" style="top:700px"><div class="ct">Эта квартира <span class="ex">Пример</span></div>'
                 f'<div style="margin-top:14px">'
                 f'<div class="row" id="r1"><span class="dot"></span>2021<span class="y">33&nbsp;млн&nbsp;₸</span></div>'
@@ -127,7 +127,7 @@ HTML = (f'<!doctype html><html lang="ru"><head><meta charset="utf-8"><style>{CSS
                 f'<div class="h" id="p3T" style="top:330px">А&nbsp;если через пару&nbsp;лет квартира не&nbsp;подорожает?</div>')
         # Решение 3: цены в доме (история) + прогноз по самой квартире
         + layer('s3', f'<img class="bg" src="{img("house_summer", 14, .35)}">'
-                f'<div class="h" id="s3T" style="top:300px;font-size:74px"><div class="lab">Посмотрите</div>Как менялись цены в&nbsp;доме и&nbsp;прогноз по&nbsp;квартире</div>'
+                f'<div class="h" id="s3T" style="top:300px;font-size:74px"><div class="lab">HomeCheck покажет</div>Как менялись цены в&nbsp;доме и&nbsp;прогноз по&nbsp;квартире</div>'
                 f'<div class="card" id="s3C" style="top:640px;padding:38px 50px 34px"><div class="ct">Цены в доме <span class="ex">Пример</span></div>'
                 f'<div style="margin-top:6px">{chart()}</div>'
                 f'<div id="fcB" style="margin-top:8px;border-top:2px solid #E3ECF8;padding-top:26px;display:flex;align-items:center;justify-content:space-between;gap:20px">'
